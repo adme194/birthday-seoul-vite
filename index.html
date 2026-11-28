@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>생일 축하해 — Malam Spesial Untukmu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <canvas id="sky-canvas"></canvas>
+  <div class="night-vignette"></div>
+
+  <header class="top-bar">
+    <span class="brand-mark">오늘의 밤 · SEOUL NIGHT</span>
+    <button class="pill-btn" id="btn-sound" type="button">♪ Musik Lembut: ON</button>
+  </header>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <main>
+    <!-- TAHAP 1: PEMBUKAAN MALAM -->
+    <section class="scene active" id="scene-1">
+      <div class="moon-orb" aria-hidden="true"></div>
+      <p class="kr-subtitle">오늘, 가장 빛나는 너에게</p>
+      <h1 class="main-title" id="intro-title">생일 축하해</h1>
+      <p class="desc-text">
+        Di bawah langit biru malam ini, ada sedikit kejutan kecil yang disiapkan pelan-pelan khusus untukmu.
+      </p>
+      <button class="btn-primary" id="btn-start" type="button">Masuk ke Malam Ini</button>
+    </section>
+
+    <!-- TAHAP 2: KOREAN BENTO CAKE & LILIN -->
+    <section class="scene" id="scene-2">
+      <p class="kr-subtitle">소원을 빌어봐 · MAKE A WISH</p>
+      <h2 class="section-title" id="cake-greeting">Selamat Ulang Tahun</h2>
+      <p class="desc-text">
+        Pejamkan mata sebentar, buat satu harapan, lalu sentuh lilin atau tiup perlahan lewat mikrofon.
+      </p>
+
+      <div class="bento-cake-wrap">
+        <div class="candles-group" id="candles-group"></div>
+        <div class="bento-cake">
+          <div class="cake-frosting-top">
+            <span class="cake-lettering" id="cake-lettering">HBD</span>
+          </div>
+          <div class="cake-body"></div>
+        </div>
+        <div class="cake-tray"></div>
+      </div>
+
+      <p class="status-note" id="candle-status">Lilin masih menyala...</p>
+
+      <div class="action-row">
+        <button class="btn-outline" id="btn-mic" type="button">Tiup via Mikrofon</button>
+        <button class="btn-outline" id="btn-blow-soft" type="button">Padamkan Perlahan</button>
+      </div>
+
+      <button class="btn-primary hidden" id="btn-to-game" type="button">
+        Lanjut ke Permainan Kecil →
+      </button>
+    </section>
+
+    <!-- TAHAP 3: MINI GAME (SYARAT BUKA SURAT) -->
+    <section class="scene" id="scene-3">
+      <p class="kr-subtitle">기억의 조각 · MINI GAME</p>
+      <h2 class="section-title">Temukan 4 Pasang Kenangan</h2>
+      <p class="desc-text">
+        Cocokkan semua kartu di bawah untuk membuka segel surat ulang tahunmu.
+      </p>
+
+      <div class="game-hud">
+        <span id="game-progress">0 / 4 Pasang Ditemukan</span>
+        <span id="game-moves">Langkah: 0</span>
+      </div>
+
+      <div class="memory-grid" id="memory-grid"></div>
+
+      <div class="memory-whisper" id="memory-whisper">
+        Klik dua kartu untuk mencari pasangannya.
+      </div>
+
+      <button class="btn-primary hidden" id="btn-to-letter" type="button">
+        Segel Terbuka — Baca Suratmu →
+      </button>
+    </section>
+
+    <!-- TAHAP 4: SURAT & LENTERA HARAPAN -->
+    <section class="scene" id="scene-4">
+      <p class="kr-subtitle">너에게 보내는 편지 · FOR YOU</p>
+      <h2 class="section-title">Surat Malam Ini</h2>
+
+      <div class="envelope-stage" id="envelope-stage">
+        <button class="envelope-card" id="btn-open-envelope" type="button">
+          <div class="envelope-flap"></div>
+          <div class="wax-stamp">♥</div>
+          <span class="envelope-label">Sentuh untuk membuka segel</span>
+        </button>
+      </div>
+
+      <article class="letter-sheet hidden" id="letter-sheet">
+        <div class="letter-header">
+          <span id="letter-date"></span>
+          <span>편지</span>
+        </div>
+        <div class="letter-body" id="letter-body"></div>
+        <div class="letter-footer" id="letter-sender"></div>
+      </article>
+
+      <div class="lantern-box hidden" id="lantern-box">
+        <p class="lantern-prompt">Tulis satu harapan singkat untuk diterbangkan ke langit malam:</p>
+        <form class="lantern-form" id="lantern-form">
+          <input
+            type="text"
+            id="wish-input"
+            maxlength="40"
+            placeholder="Contoh: Sehat dan tenang selalu..."
+            autocomplete="off"
+          />
+          <button class="btn-primary" type="submit">Terbangkan Lentera</button>
+        </form>
+        <button class="btn-text" id="btn-replay-melody" type="button">♪ Putar ulang melodi kotak musik</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="stage-dots" aria-label="Tahap pengalaman">
+    <button class="dot active" data-stage="1" title="Pembukaan" type="button"></button>
+    <button class="dot" data-stage="2" title="Kue & Lilin" type="button"></button>
+    <button class="dot" data-stage="3" title="Mini Game" type="button"></button>
+    <button class="dot locked" data-stage="4" title="Surat (Terkunci)" type="button"></button>
+  </nav>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
