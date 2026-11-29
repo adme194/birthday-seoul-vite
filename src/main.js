@@ -9,14 +9,25 @@ import {
   playMusicBoxBirthday
 } from './audio.js';
 
+/* ============================================================================
+   KONFIGURASI UTAMA — EDIT NAMA, FOTO, TANGGAL, DAN SURAT DI SINI
+============================================================================ */
 const CONFIG = {
   recipientName: 'Kamu',
   cakeText: 'HBD 22',
+  cakePhotoCaption: '22nd · Dec 1',
   candleCount: 5,
   letterDate: '1 Desember 2026',
   senderSignature: '— Dari seseorang yang selalu mendoakanmu',
+
+  // Path mengarah ke folder public/images/ (tanpa menulis kata "public")
+  photos: {
+    hero: '/images/hero.jpg',
+    cakeTop: '/images/cake-top.jpg'
+  },
+
   letterContent:
-    'Selamat ulang tahun.\n\n' +
+    'Selamat ulang tahun yang ke-22.\n\n' +
     'Di antara hari-hari yang sibuk dan kadang melelahkan, semoga malam ini terasa sedikit lebih pelan dan hangat untukmu. Terima kasih sudah bertahan, bertumbuh, dan melewati begitu banyak hal sejauh ini.\n\n' +
     'Semoga di usia yang baru, langkahmu selalu dilapangkan, pikiranmu lebih tenang, dan hal-hal baik yang diam-diam kamu harapkan datang satu per satu di waktu yang tepat.\n\n' +
     'Jangan lupa jaga kesehatan dan istirahat yang cukup, ya.',
@@ -47,6 +58,34 @@ function showToast(message) {
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
 }
 
+/* ================= SETUP FOTO DENGAN FALLBACK AMAN ================= */
+function bindPhoto(imgId, fallbackId, src) {
+  const imgEl = document.getElementById(imgId);
+  const fallbackEl = document.getElementById(fallbackId);
+
+  imgEl.addEventListener('error', () => {
+    imgEl.classList.add('hidden');
+    fallbackEl.classList.remove('hidden');
+  });
+
+  imgEl.addEventListener('load', () => {
+    imgEl.classList.remove('hidden');
+    fallbackEl.classList.add('hidden');
+  });
+
+  imgEl.src = src;
+}
+
+bindPhoto('hero-photo', 'hero-photo-fallback', CONFIG.photos.hero);
+bindPhoto('cake-photo', 'cake-photo-fallback', CONFIG.photos.cakeTop);
+
+/* ================= INJEKSI TEKS KONFIGURASI ================= */
+document.getElementById('cake-greeting').textContent = `Selamat Ulang Tahun, ${CONFIG.recipientName}`;
+document.getElementById('cake-lettering').textContent = CONFIG.cakeText;
+document.getElementById('cake-photo-caption').textContent = CONFIG.cakePhotoCaption;
+document.getElementById('letter-date').textContent = CONFIG.letterDate;
+document.getElementById('letter-sender').textContent = CONFIG.senderSignature;
+
 function goToStage(num) {
   if (num === 4 && !state.letterUnlocked) {
     showToast('Selesaikan mini game terlebih dahulu untuk membuka surat.');
@@ -68,11 +107,6 @@ function goToStage(num) {
 
   if (num !== 2) stopMic();
 }
-
-document.getElementById('cake-greeting').textContent = `Selamat Ulang Tahun, ${CONFIG.recipientName}`;
-document.getElementById('cake-lettering').textContent = CONFIG.cakeText;
-document.getElementById('letter-date').textContent = CONFIG.letterDate;
-document.getElementById('letter-sender').textContent = CONFIG.senderSignature;
 
 document.getElementById('btn-sound').addEventListener('click', (e) => {
   const on = toggleSound();

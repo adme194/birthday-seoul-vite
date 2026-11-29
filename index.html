@@ -20,18 +20,28 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <main>
-    <!-- TAHAP 1: PEMBUKAAN MALAM -->
+    <!-- TAHAP 1: PEMBUKAAN MALAM + FOTO UTAMA -->
     <section class="scene active" id="scene-1">
-      <div class="moon-orb" aria-hidden="true"></div>
+      <div class="hero-photo-wrap">
+        <div class="hero-photo-glow" aria-hidden="true"></div>
+        <div class="hero-photo-frame">
+          <img id="hero-photo" alt="Foto ulang tahun" />
+          <div class="photo-fallback hidden" id="hero-photo-fallback">
+            <span>🌙</span>
+            <small>hero.jpg</small>
+          </div>
+        </div>
+      </div>
+
       <p class="kr-subtitle">오늘, 가장 빛나는 너에게</p>
       <h1 class="main-title" id="intro-title">생일 축하해</h1>
-      <p class="desc-text">
+      <p class="desc-text" id="intro-desc">
         Di bawah langit biru malam ini, ada sedikit kejutan kecil yang disiapkan pelan-pelan khusus untukmu.
       </p>
       <button class="btn-primary" id="btn-start" type="button">Masuk ke Malam Ini</button>
     </section>
 
-    <!-- TAHAP 2: KOREAN BENTO CAKE & LILIN -->
+    <!-- TAHAP 2: FOTO POLAROID + KOREAN BENTO CAKE & LILIN -->
     <section class="scene" id="scene-2">
       <p class="kr-subtitle">소원을 빌어봐 · MAKE A WISH</p>
       <h2 class="section-title" id="cake-greeting">Selamat Ulang Tahun</h2>
@@ -40,10 +50,22 @@
       </p>
 
       <div class="bento-cake-wrap">
+        <!-- Foto Polaroid Kecil di Atas Kue -->
+        <div class="cake-photo-topper">
+          <div class="cake-photo-inner">
+            <img id="cake-photo" alt="Foto spesial di atas kue" />
+            <div class="photo-fallback hidden" id="cake-photo-fallback">
+              <span>🎂</span>
+              <small>cake-top.jpg</small>
+            </div>
+          </div>
+          <span class="cake-photo-caption" id="cake-photo-caption">22nd · Dec 1</span>
+        </div>
+
         <div class="candles-group" id="candles-group"></div>
         <div class="bento-cake">
           <div class="cake-frosting-top">
-            <span class="cake-lettering" id="cake-lettering">HBD</span>
+            <span class="cake-lettering" id="cake-lettering">HBD 22</span>
           </div>
           <div class="cake-body"></div>
         </div>
